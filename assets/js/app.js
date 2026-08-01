@@ -31,7 +31,31 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// Fungsi cetak halaman hasil (tanpa elemen yang tidak perlu)
+// Fungsi cetak laporan hasil SAW — muat cetak.php di iframe tersembunyi,
+// lalu langsung munculkan dialog print browser (tanpa pindah/buka tab baru).
 function printHasil() {
-  window.print();
+  const baseUrl = document.body.dataset.baseUrl || '';
+  const periode = document.body.dataset.periode || '';
+  const url = `${baseUrl}/pages/penilaian/cetak.php?periode=${encodeURIComponent(periode)}`;
+
+  let frame = document.getElementById('printFrameHasil');
+  if (!frame) {
+    frame = document.createElement('iframe');
+    frame.id = 'printFrameHasil';
+    // Ditaruh di luar layar, bukan display:none, supaya kontennya tetap
+    // dirender dengan benar oleh browser saat proses print.
+    frame.style.position = 'fixed';
+    frame.style.right = '0';
+    frame.style.bottom = '0';
+    frame.style.width = '0';
+    frame.style.height = '0';
+    frame.style.border = '0';
+    document.body.appendChild(frame);
+  }
+
+  frame.onload = () => {
+    frame.contentWindow.focus();
+    frame.contentWindow.print();
+  };
+  frame.src = url;
 }

@@ -80,7 +80,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <div class="page-header">
   <div>
     <h2 style="font-size:1.1rem; font-weight:700;">Input Nilai Absensi</h2>
-    <p style="color:var(--clr-text-muted); font-size:.84rem;">Masukkan nilai setiap karyawan untuk tiap kriteria penilaian.</p>
+    <p style="color:var(--clr-text-muted); font-size:.84rem;">Masukkan nilai setiap karyawan untuk kriteria penilaian.</p>
   </div>
   <div class="page-header-actions">
     <a href="<?= BASE_URL ?>/pages/penilaian/hasil.php?periode=<?= urlencode($periodeAktif) ?>" class="btn btn-accent btn-sm">

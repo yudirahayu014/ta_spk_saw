@@ -100,7 +100,7 @@ require_once __DIR__ . '/../../includes/header.php';
       <button type="submit" class="btn btn-primary btn-sm">Tampilkan</button>
       <?php if (!empty($periodeRows)): ?>
       <div style="font-size:.82rem; color:var(--clr-text-muted);">
-        Periode ada: <?= implode(', ', array_map('htmlspecialchars', $periodeRows)) ?>
+        Periode : <?= implode(', ', array_map('htmlspecialchars', $periodeRows)) ?>
       </div>
       <?php endif; ?>
     </form>
@@ -143,10 +143,14 @@ require_once __DIR__ . '/../../includes/header.php';
                 <span class="badge badge-<?= $kr['atribut'] ?>" style="margin-top:3px;"><?= strtoupper($kr['atribut']) ?> | <?= $kr['bobot'] ?>%</span>
               </th>
               <?php endforeach; ?>
+              <th style="text-align:center; min-width:110px;">Status</th>
+              <th style="text-align:center; min-width:70px;">Aksi</th>
             </tr>
           </thead>
           <tbody>
-            <?php foreach ($karyawanList as $k): ?>
+            <?php foreach ($karyawanList as $k):
+              $sudahDiisi = !empty($nilaiExisting[$k['id']]);
+            ?>
             <tr>
               <td>
                 <div style="font-weight:600; font-size:.875rem;"><?= sanitize($k['nama']) ?></div>
@@ -156,13 +160,31 @@ require_once __DIR__ . '/../../includes/header.php';
                 $existingVal = $nilaiExisting[$k['id']][$kr['id']] ?? '';
               ?>
               <td style="text-align:center;">
-                <input class="form-control" type="number" step="0.01" min="0"
+                <input class="form-control nilai-input" type="number" step="0.01" min="0"
                        name="nilai[<?= $k['id'] ?>][<?= $kr['id'] ?>]"
                        value="<?= sanitize((string)$existingVal) ?>"
                        placeholder="0"
                        style="text-align:center; max-width:100px; margin:0 auto;">
               </td>
               <?php endforeach; ?>
+              <td style="text-align:center;">
+                <?php if ($sudahDiisi): ?>
+                  <span class="badge" style="background:#F0FDF4;color:#16A34A;">Sudah diisi</span>
+                <?php else: ?>
+                  <span class="badge" style="background:#F3F4F6;color:#6B7280;">Belum diisi</span>
+                <?php endif; ?>
+              </td>
+              <td style="text-align:center;">
+                <?php if ($sudahDiisi): ?>
+                <a href="<?= BASE_URL ?>/pages/penilaian/hapus_nilai.php?karyawan_id=<?= $k['id'] ?>&periode=<?= urlencode($periodeAktif) ?>"
+                   class="btn btn-danger btn-sm"
+                   data-confirm="Hapus semua nilai <?= sanitize($k['nama']) ?> untuk periode <?= sanitize($periodeAktif) ?>?">
+                  Hapus
+                </a>
+                <?php else: ?>
+                  <span style="font-size:.76rem; color:var(--clr-text-muted);">–</span>
+                <?php endif; ?>
+              </td>
             </tr>
             <?php endforeach; ?>
           </tbody>
@@ -195,5 +217,24 @@ require_once __DIR__ . '/../../includes/header.php';
 </div>
 
 <?php endif; ?>
+
+<script>
+// Enter pada kolom nilai berpindah ke input berikutnya, tidak langsung submit form
+document.addEventListener('DOMContentLoaded', () => {
+  const inputs = Array.from(document.querySelectorAll('.nilai-input'));
+  inputs.forEach((el, idx) => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const next = inputs[idx + 1];
+        if (next) {
+          next.focus();
+          next.select();
+        }
+      }
+    });
+  });
+});
+</script>
 
 <?php require_once __DIR__ . '/../../includes/footer.php'; ?>

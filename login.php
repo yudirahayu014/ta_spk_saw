@@ -50,10 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <div class="login-card">
 
     <div class="login-logo">
-      <div class="login-logo-icon">
-        <!-- Ganti dengan <img src="assets/img/logo.png"> jika punya logo -->
-        <span>SPK</span>
-      </div>
+      <img src="<?= BASE_URL ?>/assets/img/logo.png" alt="Logo" class="login-logo-img">
       <p class="login-title">SPK Kedisiplinan Karyawan</p>
       <p class="login-sub">Metode Simple Additive Weighting</p>
     </div>
@@ -66,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="form-group" style="margin-bottom:14px;">
         <label class="form-label">Email</label>
         <input class="form-control" type="email" name="email"
-               placeholder="admin@spk.com"
+               placeholder="Email"
                value="<?= sanitize($_POST['email'] ?? '') ?>" required autofocus>
       </div>
       <div class="form-group" style="margin-bottom:22px;">
