@@ -73,7 +73,7 @@ require_once __DIR__ . '/../../includes/header.php';
           <label class="form-label">Kode Karyawan <span style="color:red;">*</span></label>
           <input class="form-control" type="text" name="kode"
                  value="<?= sanitize($input['kode']) ?>"
-                 placeholder="Contoh: EMP006" maxlength="10" required>
+                 placeholder="Contoh: K123" maxlength="10" required>
         </div>
         <div class="form-group">
           <label class="form-label">Nama Lengkap <span style="color:red;">*</span></label>
